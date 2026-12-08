@@ -1,0 +1,7 @@
+row_id,parent_row,change,change_type,extra_cost,rule_id,rule_registered_at,result_seen_at,outcome_measure,replicates,reported_replicate,outcome_value,variability,paired_ci_low,margin,verdict,result_label,threshold_changed_after_result,would_pass_original,diagnosis,notes
+A0,,standard culture protocol (control),baseline,0,P1,2026-03-02,2026-03-09,viability_pct,plate1,plate1,82.0,1.5,,,reference,,no,,,outcome_value is the mean of 3 repeat plates; variability measured from them
+A1,A0,add 0.5 mM antioxidant to medium,add,reagent cost +4%,P1,2026-03-02,2026-03-12,viability_pct,plate1,plate1,82.9,,,,cannot be told apart,,no,,,inside 82.0 +/- 1.5
+A2,A0,lower seeding density to 50%,add,none,P1,2026-03-02,2026-03-14,viability_pct,plate1,plate1,85.1,,,,adopt,,no,,,outside the band
+A3,A2,add 24 h serum starvation,add,+1 day,P1,2026-03-02,2026-03-17,viability_pct,plate1,plate1,80.4,,,,revert,,no,,implementation check: starvation logged on all wells / standard techniques: no recovery step before the assay,kept as not adopted
+A2r,A2,rerun of A2 on 3 biological replicates after protocol fixed,rerun,none,P2,2026-03-20,2026-03-27,viability_pct,plate1|plate2|plate3,,84.8,1.2,,,reference,,no,,,comparison row for final adoption
+A4,A2r,add 24 h serum starvation with 6 h recovery,add,+1 day,P2,2026-03-20,2026-03-30,viability_pct,plate1|plate2|plate3,,88.4,1.0,1.1,,adopt,,no,,,paired bootstrap over wells; 2000 resamples

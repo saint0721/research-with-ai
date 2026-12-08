@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: h23-writing
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    min: 1

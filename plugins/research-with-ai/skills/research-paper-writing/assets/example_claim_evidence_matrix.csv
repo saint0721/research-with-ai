@@ -1,0 +1,5 @@
+claim_id,claim_text,claim_type,wording,kind,evidence_type,evidence_location,scope,evaluation_set,interval_low,interval_high,number_placeholder,report_value,manuscript_value,citation_status,manuscript_location,status
+C1,Our segmentation model outperforms the strongest reference method on the held-out test images,main_comparison,outperforms,measured,measurement,results/main_table.md row 4,"3 replicates (seeds), same training data, 5% labelled",held_out,0.4,1.9,\gainMain,1.1,1.1,na,Sec. 5.2 para 1,keep
+C2,Component A addresses challenge 1,component_test,comparable,measured,measurement,results/component_tests.md rows 1-2,"development data, 3 replicates",development,-0.3,0.8,\compA,0.25,0.25,na,Sec. 5.3 para 1,weaken
+C3,Boundary errors dominate the remaining failures,analysis,may,inferred,figure,figures/error_map.pdf,"10 tiles chosen by error rate; condition stated in caption",development,,,,,,na,Sec. 5.4 para 2,keep
+C4,Pseudo-label noise grows at low label ratios,background,states,measured,citation,"Smith et al. 2024, Sec. 4 (retrieved passage)",prior work on the same dataset,na,,,,,,verified,Sec. 1 para 2,keep

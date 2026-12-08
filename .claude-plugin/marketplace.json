@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Use AI agents (Claude Code, Codex) as research collaborators, in English and Korean editions.",
-    "version": "0.5.0"
+    "version": "0.6.0"
   },
   "plugins": [
     {
       "name": "research-with-ai",
       "source": "./plugins/research-with-ai",
       "description": "Use an AI agent as a research collaborator (English edition).",
-      "version": "0.5.0"
+      "version": "0.6.0"
     },
     {
       "name": "research-with-ai-ko",

@@ -4,7 +4,7 @@
 
 A [Claude Code plugin](https://code.claude.com/docs/en/plugins) and agent skill that teaches AI agents (Claude Code, Codex) to work as research collaborators.
 
-AI agents are trained to produce a plausible answer quickly. Research needs the opposite habits: check every answer against the original source, leave decisions to the researcher, fix the judging rules before the results, change one thing at a time, and record failures as carefully as successes. This skill encodes those habits for the whole research cycle, from choosing a topic to reviewing the manuscript. It is domain-agnostic and comes in English and Korean.
+AI agents are trained to produce a plausible answer quickly. Research needs the opposite habits: check every answer against the original source, leave decisions to the researcher, fix the judging rules before the results, change one thing at a time, and record failures as carefully as successes. These skills encode those habits for the whole research cycle, from choosing a topic to reviewing the manuscript, in any field: computational, laboratory, field, survey or data-analysis research. A domain profile maps the skills' generic terms to your field's own.
 
 ## Install
 
@@ -28,16 +28,16 @@ Also install the Scientific Coding plugin, which reference 03 (§6.1) tells the 
 
 ### As a standalone skill (Claude Code, Codex)
 
-Clone the repository and copy one skill directory:
+Clone the repository and copy the seven skill directories (each is self-contained):
 
 ```bash
 git clone https://github.com/saint0721/research-with-ai.git
 
 # Claude Code (all projects)
-cp -r research-with-ai/plugins/research-with-ai/skills/research-with-ai ~/.claude/skills/
+cp -r research-with-ai/plugins/research-with-ai/skills/* ~/.claude/skills/
 
 # Codex
-cp -r research-with-ai/plugins/research-with-ai/skills/research-with-ai ~/.codex/skills/
+cp -r research-with-ai/plugins/research-with-ai/skills/* ~/.codex/skills/
 ```
 
 Use `plugins/research-with-ai-ko/skills/research-with-ai` for the Korean edition.
@@ -48,7 +48,7 @@ Paste the following into Claude Code or Codex:
 
 ```text
 Install the research-with-ai skill from https://github.com/saint0721/research-with-ai.
-1. Clone the repository and copy plugins/research-with-ai/skills/research-with-ai to ~/.claude/skills/research-with-ai and ~/.codex/skills/research-with-ai.
+1. Clone the repository and copy every folder in plugins/research-with-ai/skills/ to ~/.claude/skills/ and ~/.codex/skills/.
 2. Append the "Connect to global instructions" block from the README to the end of ~/.claude/CLAUDE.md and ~/.codex/AGENTS.md.
    Ask me which folder should hold the method documents, the improvement log and the improvement candidates, and fill in those paths in the block.
 3. Confirm that in a new session, saying "let's design the experiment" makes the agent read this skill first, and report the result.
@@ -130,9 +130,9 @@ IMPROVE_LOG="$HOME/notes/research-method/improvement-log.md"                 # a
 
 ## What It Does
 
-The skill activates automatically when the agent does research work: choosing a topic, checking prior work, designing experiments or losses, running and diagnosing training, operating servers and workers, or reviewing a manuscript. It first reads only the overview's chapters 1–2 (how to read, principles) and then, when a task starts, only the section that task needs (lazy loading).
+The plugin has seven self-contained skills, one per research stage: `research-with-ai` (whole project, stages, direction changes), `research-topic`, `research-experiment-design`, `research-execution`, `research-results-judgment`, `research-paper-writing` and `research-reporting-and-records`. The matching skill activates automatically when the agent does that kind of work. Following the layout of the [K-Dense scientific skills](https://github.com/K-Dense-AI/claude-scientific-skills), each skill reads the project's domain profile first, and has a `SKILL.md` with what never to do, what to confirm first and a numbered workflow whose rules sit inside steps and gates; its own `references/` with only the method sections it needs; `assets/` templates; and `scripts/` with deterministic checkers for the filled templates.
 
-Core principles (from `references/00-overview-and-principles.md`):
+Core principles (from `method/00-overview-and-principles.md`):
 
 1. **The researcher decides** -- the AI explains, offers numbered options and recommends one
 2. **Explanation first, decision later** -- never take a decision the researcher has not understood
@@ -209,41 +209,35 @@ If you install the published skill and also contribute to it, refine the documen
 
 ## Behaviour tests
 
-The Korean edition ships behaviour tests that check whether the skill actually changes what the agent does (`plugins/research-with-ai-ko/evals/`). Ten cases come from real corrections by the researcher (proposing extra seeds for a row that rose, flagging validation-split ablation tables, blocking re-aggregation of stored test runs, skipping the diagnosis order, and so on), and each reply is graded against the rule. Every case also checks that the skill fired and that the agent did not read reference files the task does not need (lazy loading).
+The English edition ships behaviour tests that check whether the skills actually change what the agent does (`plugins/research-with-ai/evals/`). The cases come from real corrections by the researcher (proposing extra seeds for a row that rose, re-measuring before settling the question, picking the best seed per row, and so on), and each reply is graded against the rule, with and without the plugin.
 
 ```bash
-claude plugin eval plugins/research-with-ai-ko --judge-model sonnet --no-publish   # all cases
-claude plugin eval plugins/research-with-ai-ko --case 'no-extra-seeds' --judge-model sonnet   # one case
+claude plugin eval plugins/research-with-ai --model opus --judge-model sonnet --no-publish   # all cases
 ```
 
-Each run is a real agent session plus a no-skill baseline, so it costs tokens. Run it before publishing a version to check that edited rules actually take effect.
+Each run is a real agent session plus a no-plugin baseline, so it costs tokens. Run it before publishing a version to check that edited rules actually take effect.
 
 ## Structure
 
 ```
 research-with-ai/
-├── .claude-plugin/
-│   └── marketplace.json                  # Marketplace catalog (two editions)
-├── plugins/
-│   ├── research-with-ai/                 # English edition
-│   │   ├── .claude-plugin/plugin.json
-│   │   └── skills/research-with-ai/
-│   │       ├── SKILL.md                  # Entry point
-│   │       └── references/
-│   │           ├── 00-overview-and-principles.md
-│   │           ├── 01-tools-and-rules.md
-│   │           ├── 02-topic-question-prior-work.md
-│   │           ├── 03-experiment-and-model.md
-│   │           ├── 04-writing.md
-│   │           ├── 05-operations.md
-│   │           ├── 06-critique-and-review.md
-│   │           ├── 07-ai-errors.md
-│   │           └── 08-judgment-and-evaluation.md
-│   └── research-with-ai-ko/              # Korean edition (same layout)
+├── .claude-plugin/marketplace.json       # Marketplace catalog
+├── plugins/research-with-ai/
+│   ├── .claude-plugin/plugin.json
+│   ├── method/                           # Full method documents 00–08 (single source)
+│   │   └── skill-map.json                # Which sections each skill carries
+│   ├── scripts/build_skill_references.py # Builds skills/*/references from method/
+│   ├── hooks/                            # Optional record-gap and improvement reminders
+│   ├── evals/                            # Behaviour tests
+│   └── skills/
+│       └── <skill>/                      # Seven skills, each self-contained
+│           ├── SKILL.md                  # Never, before you start, workflow, output
+│           ├── references/               # Generated from method/
+│           ├── assets/                   # Templates and filled examples
+│           └── scripts/                  # Checkers and their unit tests
 ├── CITATION.cff
 ├── LICENSE
-├── README.md
-└── README.ko.md
+└── README.md
 ```
 
 ## Contributing
@@ -286,7 +280,7 @@ If you use this skill in your research or reference it in a publication, see [CI
   title   = {research-with-ai: Using AI Agents as Research Collaborators},
   year    = {2026},
   url     = {https://github.com/saint0721/research-with-ai},
-  version = {0.2.0}
+  version = {0.6.0}
 }
 ```
 

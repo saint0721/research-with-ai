@@ -1,0 +1,7 @@
+row_id,parent_row,change,change_type,extra_cost,rule_id,rule_registered_at,result_seen_at,outcome_measure,replicates,reported_replicate,outcome_value,variability,paired_ci_low,margin,verdict,result_label,threshold_changed_after_result,would_pass_original,diagnosis,notes
+R0,,reference recipe (baseline),baseline,0,J1,2026-01-05,2026-01-08,val_mIoU,1,1,70.10,0.40,,,reference,,no,,,outcome_value is the mean of 3 repeat runs (seeds 1-3); variability measured from them
+R1,R0,add auxiliary edge loss,add,+6% step time,J1,2026-01-05,2026-01-10,val_mIoU,1,1,70.30,,,,cannot be told apart,,no,,,inside 70.10 +/- 0.40
+R2,R0,add strong colour augmentation,add,none,J1,2026-01-05,2026-01-12,val_mIoU,1,1,71.00,,,,adopt,,no,,,outside the band
+R3,R2,add consistency loss,add,+10% memory,J1,2026-01-05,2026-01-14,val_mIoU,1,1,70.20,,,,revert,,no,,implementation check: loss reaches the gradients / standard techniques: weight not matched to the other losses' scale,kept as not adopted
+R2m,R2,multi-seed rerun of R2 after configuration fixed,rerun,none,J2,2026-01-20,2026-01-24,val_mIoU,1|2|3,,70.90,0.35,,,reference,,no,,,comparison row for final adoption
+R4,R2m,add consistency loss with scale-matched weight,add,+10% memory,J2,2026-01-20,2026-01-25,val_mIoU,1|2|3,,71.80,0.30,0.25,,adopt,,no,,,paired bootstrap over scenes; 1000 resamples

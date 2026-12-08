@@ -1,0 +1,20 @@
+\documentclass{article}
+\newcommand{\gainMain}{1.1}
+\begin{document}
+\section{Introduction}
+Semi-supervised segmentation (SSS) reduces the labelling cost of aerial images.
+Labelled tiles are scarce because each one takes hours to annotate.
+
+\section{Results}
+Our method outperforms the strongest baseline by \gainMain{} points of mean intersection over union (mIoU), with a paired interval of 0.4 to 1.9 over three seeds (Table~\ref{tab:main}).
+Gains appear in every label ratio.
+
+% a comment on its own line
+\begin{table}
+\caption{Main comparison on the official test split.}
+\label{tab:main}
+\begin{tabular}{lc}
+A & 1.0 \\
+\end{tabular}
+\end{table}
+\end{document}

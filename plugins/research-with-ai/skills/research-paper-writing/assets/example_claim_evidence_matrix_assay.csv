@@ -1,0 +1,5 @@
+claim_id,claim_text,claim_type,wording,kind,evidence_type,evidence_location,scope,evaluation_set,interval_low,interval_high,number_placeholder,report_value,manuscript_value,citation_status,manuscript_location,status
+A1,Compound X reduces cell viability more than the standard drug at 10 uM,main_comparison,outperforms,measured,measurement,results/viability_confirmatory.xlsx sheet 2,"HeLa cells, 48 h, 4 biological replicates, pre-registered confirmatory plates",held_out,3.2,9.8,{viability_diff},6.5,6.5,na,Results para 2,keep
+A2,Pre-incubation step improves the dose-response fit,component_test,comparable,measured,measurement,results/pilot_plates.xlsx sheet 1,"pilot plates only, 3 replicates",development,-1.0,2.4,{preinc_r2},0.6,0.6,na,Methods para 4,weaken
+A3,The effect may be mediated by oxidative stress,analysis,may,inferred,figure,figures/ros_staining.tif,"representative wells; selection rule stated in caption",held_out,,,,,,na,Discussion para 1,keep
+A4,Compound X is cytotoxic in other cervical cancer lines,background,states,measured,citation,"Lee et al. 2023, Table 2 (retrieved passage)",two cell lines in prior work,na,,,,,,verified,Introduction para 2,keep

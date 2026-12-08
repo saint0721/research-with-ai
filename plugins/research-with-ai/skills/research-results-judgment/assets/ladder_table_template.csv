@@ -1,0 +1,1 @@
+row_id,parent_row,change,change_type,extra_cost,rule_id,rule_registered_at,result_seen_at,outcome_measure,replicates,reported_replicate,outcome_value,variability,paired_ci_low,margin,verdict,result_label,threshold_changed_after_result,would_pass_original,diagnosis,notes

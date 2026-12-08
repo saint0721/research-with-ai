@@ -3,3 +3,5 @@ Thumbs.db
 
 # plugin eval outputs
 plugins/*/evals/results/
+__pycache__/
+plugins/*/evals-test/results/

@@ -1,0 +1,4 @@
+paper,first_author,year,venue,doi_or_preprint_id,metadata_checked,reading_depth,relation,closest,how_we_differ,manuscript_place,bib_key,judged_by,source
+Waiting-time information and administrative burden,D. Author,2023,a public-administration journal,10.0000/example.2023.42,yes,full text,threat,yes,satisfaction after service vs. drop-out during application,Related work 2.1,author2023waiting,researcher,reading-log 2026-04-08
+Administrative burden in benefit programs,E. Author,2019,a policy journal,10.0000/example.2019.5,yes,full text,background,no,conceptual framework we adopt,Introduction,author2019burden,researcher,reading-log 2026-04-02
+Boundary-aware consistency for semi-supervised segmentation,A. Author,2024,a vision conference,arXiv:2400.00001,yes,abstract,background,no,different field; cited only for pre-registration practice,,author2024boundary,AI,lit survey 2026-04-05
