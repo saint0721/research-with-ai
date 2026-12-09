@@ -87,7 +87,7 @@ def check(text):
             findings.append(f"diagnosis lines must open the report, before the measured result [{R_DIAG}]")
 
     comp = (lookup(fs, "Compared against") or ("", 0))[0].lower()
-    if re.search(r"\bexpect(ed|ation)?\b", comp):
+    if re.search(r"\bexpect(ed|ation)?\b|기대", comp):
         findings.append(f"comparison names an expectation; judge against the paper's claim, base rate and comparison reference [{R_CLAIM}]")
 
     diff = (lookup(fs, "Difference from the row above") or ("", 0))[0].lower()

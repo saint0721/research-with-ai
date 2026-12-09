@@ -1,0 +1,5 @@
+claim_id,claim_text,claim_type,wording,kind,evidence_type,evidence_location,scope,evaluation_set,interval_low,interval_high,number_placeholder,report_value,manuscript_value,citation_status,manuscript_location,status
+A1,10 uM에서 화합물 X가 표준 약물보다 세포 생존율을 더 낮춘다,main_comparison,outperforms,measured,measurement,results/viability_confirmatory.xlsx 시트 2,"HeLa 세포, 48시간, 생물학적 반복 4회, 사전 등록한 확인 플레이트",held_out,3.2,9.8,{viability_diff},6.5,6.5,na,결과 2문단,keep
+A2,사전 배양 단계가 용량-반응 적합을 개선한다,component_test,comparable,measured,measurement,results/pilot_plates.xlsx 시트 1,"예비 플레이트만, 반복 3회",development,-1.0,2.4,{preinc_r2},0.6,0.6,na,방법 4문단,weaken
+A3,이 효과는 산화 스트레스를 거칠 수 있다,analysis,may,inferred,figure,figures/ros_staining.tif,"대표 웰, 고른 규칙은 캡션에 밝힘",held_out,,,,,,na,논의 1문단,keep
+A4,화합물 X는 다른 자궁경부암 세포주에서도 세포 독성을 보인다,background,states,measured,citation,"Lee et al. 2023, 표 2(가져온 구절)",선행 연구의 세포주 2개,na,,,,,,verified,서론 2문단,keep

@@ -19,7 +19,7 @@ KINDS = {"add", "edit"}
 MAX_CHARS = 300
 MAX_AGE_DAYS = 14
 TARGET_RE = re.compile(r"\b0[0-8]\b|project instructions|repository instructions", re.I)
-PATHLIKE_RE = re.compile(r"[~\\]|\.\w{1,4}\b|https?:")
+PATHLIKE_RE = re.compile(r"[~\\]|\.[A-Za-z0-9]{1,4}\b|https?:")
 
 
 def candidate_lines(text):

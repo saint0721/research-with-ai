@@ -1,8 +1,8 @@
 {
   "name": "research-with-ai-ko",
   "displayName": "Research with AI (Korean)",
-  "description": "AI 에이전트를 연구 동료로 쓰는 방법(분야 무관). 연구 주제·선행연구부터 실험·모델 개발, 학습 진단, 원고 검증까지. 한국어판.",
-  "version": "0.5.0",
+  "description": "AI 에이전트를 연구 동료로 쓰는 방법(분야 무관). 주제·선행연구부터 연구 설계, 실험·분석 실행, 반복 간 흔들림을 넘는지 결과 판정, 원고 검증까지. 양식과 검사기를 갖춘 자기 완결 스킬 7개. 한국어판.",
+  "version": "0.6.0",
   "author": {
     "name": "saint0721"
   },

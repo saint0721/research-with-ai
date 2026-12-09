@@ -4,7 +4,7 @@
 
 AI 에이전트(Claude Code, Codex)가 연구 동료로 일하게 만드는 [Claude Code 플러그인](https://code.claude.com/docs/en/plugins)이자 에이전트 스킬임.
 
-AI 에이전트는 그럴듯한 답을 빨리 내도록 학습되어 있음. 연구에는 반대의 습관이 필요함. 모든 답을 원문으로 확인하고, 결정은 연구자에게 맡기고, 판정 기준은 결과 전에 고정하고, 한 번에 하나만 바꾸고, 실패를 성공만큼 꼼꼼히 기록해야 함. 이 스킬은 주제 정하기부터 원고 검증까지 연구 전 과정에서 이 습관을 지키게 함. 분야와 무관하며 한국어판과 영어판이 있음.
+AI 에이전트는 그럴듯한 답을 빨리 내도록 학습되어 있음. 연구에는 반대의 습관이 필요함. 모든 답을 원문으로 확인하고, 결정은 연구자에게 맡기고, 판정 기준은 결과 전에 고정하고, 한 번에 하나만 바꾸고, 실패를 성공만큼 꼼꼼히 기록해야 함. 이 스킬은 주제 정하기부터 원고 검증까지 연구 전 과정에서 이 습관을 지키게 함. 계산 실험, 실험실, 현장, 설문, 자료 분석 등 분야와 무관하며, 분야 프로파일이 스킬의 일반 용어를 그 분야의 용어로 옮김. 한국어판과 영어판이 있음.
 
 ## 설치
 
@@ -28,19 +28,19 @@ Claude Code에서 실행:
 
 ### 스킬로 직접 (Claude Code, Codex)
 
-저장소를 받아 스킬 폴더 하나를 복사함:
+저장소를 받아 스킬 폴더 일곱 개를 복사함(각자 자기 완결임):
 
 ```bash
 git clone https://github.com/saint0721/research-with-ai.git
 
 # Claude Code (모든 프로젝트)
-cp -r research-with-ai/plugins/research-with-ai-ko/skills/research-with-ai ~/.claude/skills/
+cp -r research-with-ai/plugins/research-with-ai-ko/skills/* ~/.claude/skills/
 
 # Codex
-cp -r research-with-ai/plugins/research-with-ai-ko/skills/research-with-ai ~/.codex/skills/
+cp -r research-with-ai/plugins/research-with-ai-ko/skills/* ~/.codex/skills/
 ```
 
-영어판은 `plugins/research-with-ai/skills/research-with-ai`를 복사함.
+영어판은 `plugins/research-with-ai/skills/*`를 복사함.
 
 ### 에이전트에게 설치 맡기기
 
@@ -48,7 +48,7 @@ cp -r research-with-ai/plugins/research-with-ai-ko/skills/research-with-ai ~/.co
 
 ```text
 https://github.com/saint0721/research-with-ai 의 research-with-ai 스킬을 설치해 줘.
-1. 저장소를 받아 plugins/research-with-ai-ko/skills/research-with-ai 를 ~/.claude/skills/research-with-ai 와 ~/.codex/skills/research-with-ai 에 복사해.
+1. 저장소를 받아 plugins/research-with-ai-ko/skills/ 안의 폴더를 모두 ~/.claude/skills/ 와 ~/.codex/skills/ 에 복사해.
 2. README의 "전역 지침에 연결" 문단을 ~/.claude/CLAUDE.md 와 ~/.codex/AGENTS.md 끝에 붙여.
    방법 문서·개선 일지·개선 후보를 둘 폴더를 나에게 물어 정하고, 문단의 경로 칸을 채워.
 3. 새 세션에서 "실험 설계하자"라고 하면 이 스킬을 먼저 읽는지 확인하고 결과를 알려 줘.
@@ -130,9 +130,13 @@ IMPROVE_LOG="$HOME/notes/research-method/개선 일지.md"          # "공개 �
 
 ## 하는 일
 
-에이전트가 연구 작업(주제 정하기, 선행 확인, 실험·손실 설계, 학습과 진단, 서버·워커 운영, 원고 검증)을 하면 스킬이 자동으로 불림. 개요 문서의 읽는 법(1장)과 원칙(2장)만 먼저 읽고, 나머지는 한꺼번에 읽지 않고 지금 하는 일에 필요한 절만 그때 읽음(필요할 때 읽기).
+플러그인은 연구 단계마다 하나씩, 자기 완결 스킬 일곱 개로 됨: `research-with-ai`(프로젝트 전체·단계·방향 전환), `research-topic`, `research-experiment-design`, `research-execution`, `research-results-judgment`, `research-paper-writing`, `research-reporting-and-records`. 에이전트가 그 종류의 일을 하면 맞는 스킬이 자동으로 불림. [K-Dense 과학 스킬](https://github.com/K-Dense-AI/claude-scientific-skills)의 꼴을 따라, 스킬마다 먼저 프로젝트의 분야 프로파일(`docs/domain-profile.md`)을 읽고, `SKILL.md`에 금지·시작 전 확인·번호 붙인 작업 순서(규칙이 단계와 관문 안에 있음)를 두고, 필요한 방법 절만 담은 `references/`, 양식 `assets/`, 채운 양식을 검사하는 결정적 검사기 `scripts/`를 가짐.
 
-핵심 원칙(`references/00-overview-and-principles.md`):
+### 분야 프로파일
+
+스킬은 일반 용어로 씀: 조건(사다리 한 줄), 개입, 반복(replicate), 반복 간 흔들림, 예비 실행(pilot), 실행(run), 보류 평가(held-out), 기준 조건. 프로젝트를 시작할 때 `research-with-ai` 스킬의 `assets/domain_profile.md`를 연구자와 함께 채워 `docs/domain-profile.md`로 두면, 다른 스킬이 그 분야의 용어(예: 반복 = seed, 생물학적 반복, 참여자 표본)로 기준을 적용함. 계산 실험에만 맞는 규칙은 "계산 실험이면:" 표지 아래에 있어 다른 분야는 건너뜀.
+
+핵심 원칙(`method/00-overview-and-principles.md`):
 
 1. **결정은 연구자가 함** -- AI는 설명하고 번호 붙인 후보와 추천 하나를 냄
 2. **설명이 먼저, 결정은 나중** -- 연구자가 이해하지 못한 결정을 받지 않음
@@ -144,7 +148,7 @@ IMPROVE_LOG="$HOME/notes/research-method/개선 일지.md"          # "공개 �
 8. **학습 없는 사전 측정은 멈출 때만** -- 방향을 닫을 수는 있어도 진행 근거는 아님
 9. **재현성과 공정성을 먼저 고정** -- 코드·환경·데이터·설정·seed, 자원은 맞추고 장치는 맞추지 않음
 10. **학습 중에는 모든 것을 재되, 같은 결과를 두 번 얻지 않음** -- 결과가 왜 그렇게 나왔는지 설명하기 위해; 확인·재실행 전에 바꾸는 결정을 적고 이미 있는 결과를 찾음
-11. **방향은 학습 결과로만 닫음**
+11. **방향을 닫을 때는 근거와 조건을 기록함** -- 옮길지는 연구자가 정하고, 다시 열 수 있게 조건을 남김
 12. **할 일의 순서를 지킴** -- 여러 seed와 추가 데이터셋은 모델 확정 뒤
 13. **같은 턴에 기록** -- 일지, 주제 페이지, 상태 색인
 14. **반복되는 지시는 장치로** -- 지침, 메모리, 스킬, 훅
@@ -153,7 +157,7 @@ IMPROVE_LOG="$HOME/notes/research-method/개선 일지.md"          # "공개 �
 17. **연구자의 정정은 방법 문서에 바로 반영**
 18. **AI가 스스로 알아낸 교훈은 시키지 않아도 쌓음** -- 범용으로 쓰고, 같은 교훈은 합치고, 매듭에서 모아 물음; 개선 훅이 받침
 
-| 참고 문서 | 내용 |
+| 방법 문서(`method/`) | 내용 |
 | --- | --- |
 | `00-overview-and-principles.md` | 읽는 법(일별로 읽을 절 표), 원칙, 승인 범위, 연구 흐름과 방향 전환, 운영, 멈추고 확인할 신호 |
 | `01-tools-and-rules.md` | 도구, 지침 계층, 메모리, 스킬, 훅, LLM 위키와 노트 저장소, 논문 원장, 문서화, 점진 개선 |
@@ -209,7 +213,7 @@ IMPROVE_LOG="$HOME/notes/research-method/개선 일지.md"          # "공개 �
 
 ## 행동 시험
 
-한국어판에는 스킬이 실제로 행동을 바꾸는지 보는 시험이 있음(`plugins/research-with-ai-ko/evals/`). 연구자가 실제로 바로잡은 일 10가지(오른 줄에 seed를 더 돌리자고 함, 검증 split 절제 표를 지적함, 저장된 시험 실행의 재집계를 막음, 진단 순서를 건너뜀 등)를 상황으로 만들고, 응답을 기준으로 채점함. 각 상황은 스킬이 불렸는지와, 그 일에 필요 없는 참고 문서를 읽지 않았는지(필요할 때 읽기)도 함께 봄.
+두 판 모두 스킬이 실제로 행동을 바꾸는지 보는 시험이 있음(한국어판 `plugins/research-with-ai-ko/evals/`, 영어판 `plugins/research-with-ai/evals/`). 연구자가 실제로 바로잡은 일(한국어판 12가지: 오른 줄에 seed를 더 돌리자고 함, 검증 split 절제 표를 지적함, 저장된 시험 실행의 재집계를 막음, 진단 순서를 건너뜀 등)를 상황으로 만들고, 응답을 기준으로 채점함. 각 상황은 스킬 일곱 개 가운데 하나라도 불렸는지도 함께 봄.
 
 ```bash
 claude plugin eval plugins/research-with-ai-ko --judge-model sonnet --no-publish   # 전체
@@ -222,16 +226,22 @@ claude plugin eval plugins/research-with-ai-ko --case 'no-extra-seeds' --judge-m
 
 ```
 research-with-ai/
-├── .claude-plugin/
-│   └── marketplace.json                  # 마켓플레이스 목록 (두 판)
+├── .claude-plugin/marketplace.json       # 마켓플레이스 목록 (두 판)
 ├── plugins/
 │   ├── research-with-ai/                 # 영어판
-│   │   ├── .claude-plugin/plugin.json
-│   │   └── skills/research-with-ai/
-│   │       ├── SKILL.md                  # 입구
-│   │       └── references/               # 00~08 문서
-│   │   └── (한국어판) evals/             # 행동 시험(claude plugin eval)
 │   └── research-with-ai-ko/              # 한국어판 (같은 구조)
+│       ├── .claude-plugin/plugin.json
+│       ├── method/                       # 방법 문서 00~08 전문 (정본)
+│       │   └── skill-map.json            # 스킬마다 담을 절
+│       ├── scripts/build_skill_references.py  # method/에서 skills/*/references 생성
+│       ├── hooks/                        # 기록 누락·개선 알림(선택)
+│       ├── evals/                        # 행동 시험
+│       └── skills/
+│           └── <스킬>/                   # 자기 완결 스킬 일곱 개
+│               ├── SKILL.md              # 금지, 시작 전에, 작업 순서, 산출물
+│               ├── references/           # method/에서 생성
+│               ├── assets/               # 양식과 채운 예시
+│               └── scripts/              # 검사기와 단위 시험
 ├── CITATION.cff
 ├── LICENSE
 ├── README.md
@@ -278,7 +288,7 @@ research-with-ai/
   title   = {research-with-ai: Using AI Agents as Research Collaborators},
   year    = {2026},
   url     = {https://github.com/saint0721/research-with-ai},
-  version = {0.2.0}
+  version = {0.6.0}
 }
 ```
 

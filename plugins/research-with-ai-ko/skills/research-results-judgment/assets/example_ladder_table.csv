@@ -1,0 +1,7 @@
+row_id,parent_row,change,change_type,extra_cost,rule_id,rule_registered_at,result_seen_at,outcome_measure,replicates,reported_replicate,outcome_value,variability,paired_ci_low,margin,verdict,result_label,threshold_changed_after_result,would_pass_original,diagnosis,notes
+R0,,기준 레시피(기준선),baseline,0,J1,2026-01-05,2026-01-08,val_mIoU,1,1,70.10,0.40,,,reference,,no,,,outcome_value는 반복 실행 3회(seed 1-3)의 평균이며 흔들림도 이것으로 잼
+R1,R0,보조 경계 손실 추가,add,step 시간 +6%,J1,2026-01-05,2026-01-10,val_mIoU,1,1,70.30,,,,cannot be told apart,,no,,,70.10 ± 0.40 안
+R2,R0,강한 색 증강 추가,add,없음,J1,2026-01-05,2026-01-12,val_mIoU,1,1,71.00,,,,adopt,,no,,,띠 밖
+R3,R2,일관성 손실 추가,add,메모리 +10%,J1,2026-01-05,2026-01-14,val_mIoU,1,1,70.20,,,,revert,,no,,구현 점검: 손실이 기울기에 닿음 / 표준 기법: 무게를 다른 손실의 크기에 맞추지 않음,채택하지 않은 줄로 남김
+R2m,R2,구성 확정 뒤 R2를 여러 seed로 다시 돌림,rerun,없음,J2,2026-01-20,2026-01-24,val_mIoU,1|2|3,,70.90,0.35,,,reference,,no,,,최종 채택용 비교 줄
+R4,R2m,크기를 맞춘 무게로 일관성 손실 추가,add,메모리 +10%,J2,2026-01-20,2026-01-25,val_mIoU,1|2|3,,71.80,0.30,0.25,,adopt,,no,,,장면 단위 짝 bootstrap / 1000회

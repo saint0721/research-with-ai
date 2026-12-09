@@ -1,0 +1,7 @@
+row_id,parent_row,change,change_type,extra_cost,rule_id,rule_registered_at,result_seen_at,outcome_measure,replicates,reported_replicate,outcome_value,variability,paired_ci_low,margin,verdict,result_label,threshold_changed_after_result,would_pass_original,diagnosis,notes
+A0,,표준 배양 규약(대조),baseline,0,P1,2026-03-02,2026-03-09,viability_pct,plate1,plate1,82.0,1.5,,,reference,,no,,,outcome_value는 반복 plate 3개의 평균이며 흔들림도 이것으로 잼
+A1,A0,배지에 항산화제 0.5 mM 추가,add,시약 비용 +4%,P1,2026-03-02,2026-03-12,viability_pct,plate1,plate1,82.9,,,,cannot be told apart,,no,,,82.0 ± 1.5 안
+A2,A0,접종 밀도를 50%로 낮춤,add,없음,P1,2026-03-02,2026-03-14,viability_pct,plate1,plate1,85.1,,,,adopt,,no,,,띠 밖
+A3,A2,24시간 혈청 결핍 추가,add,+1일,P1,2026-03-02,2026-03-17,viability_pct,plate1,plate1,80.4,,,,revert,,no,,구현 점검: 모든 well에 결핍 처리가 기록됨 / 표준 기법: assay 전 회복 단계가 없음,채택하지 않은 줄로 남김
+A2r,A2,규약 확정 뒤 생물학적 반복 3개로 A2를 다시 돌림,rerun,없음,P2,2026-03-20,2026-03-27,viability_pct,plate1|plate2|plate3,,84.8,1.2,,,reference,,no,,,최종 채택용 비교 줄
+A4,A2r,24시간 혈청 결핍 뒤 6시간 회복 추가,add,+1일,P2,2026-03-20,2026-03-30,viability_pct,plate1|plate2|plate3,,88.4,1.0,1.1,,adopt,,no,,,well 단위 짝 bootstrap / 2000회

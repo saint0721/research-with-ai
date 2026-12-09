@@ -1,0 +1,5 @@
+claim_id,claim_text,claim_type,wording,kind,evidence_type,evidence_location,scope,evaluation_set,interval_low,interval_high,number_placeholder,report_value,manuscript_value,citation_status,manuscript_location,status
+C1,우리 분할 모델이 보류 시험 영상에서 가장 강한 기준 방법을 앞선다,main_comparison,outperforms,measured,measurement,results/main_table.md 4행,"반복 3회(seed), 같은 학습 데이터, 라벨 5%",held_out,0.4,1.9,\gainMain,1.1,1.1,na,5.2절 1문단,keep
+C2,구성요소 A가 난제 1을 푼다,component_test,comparable,measured,measurement,results/component_tests.md 1-2행,"개발 데이터, 반복 3회",development,-0.3,0.8,\compA,0.25,0.25,na,5.3절 1문단,weaken
+C3,남은 실패는 주로 경계 오류다,analysis,may,inferred,figure,figures/error_map.pdf,"오류율로 고른 타일 10장, 고른 조건은 캡션에 밝힘",development,,,,,,na,5.4절 2문단,keep
+C4,라벨 비율이 낮을수록 가짜 라벨 잡음이 커진다,background,states,measured,citation,"Smith et al. 2024, 4절(가져온 구절)",같은 데이터셋의 선행 연구,na,,,,,,verified,1절 2문단,keep

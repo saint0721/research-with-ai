@@ -1,0 +1,5 @@
+claim_id,claim_text,claim_type,wording,kind,evidence_type,evidence_location,scope,split,interval_low,interval_high,number_macro,report_value,manuscript_value,citation_status,manuscript_location,status
+C1,Our method outperforms the strongest baseline on the official test split,main_comparison,outperforms,measured,measurement,results/main_table.md row 4,"3 seeds, same training data, label ratio 5%",test,0.4,1.9,\gainMain,1.1,1.1,na,Sec. 5.2 para 1,keep
+C2,Module A addresses challenge 1,ablation,comparable,measured,measurement,results/ablation.md rows 1-2,"validation split, 3 seeds",val,-0.3,0.8,\ablA,0.25,0.25,na,Sec. 5.3 para 1,weaken
+C3,Boundary errors dominate the remaining failures,analysis,may,inferred,figure,figures/error_map.pdf,"10 tiles chosen by error rate; condition stated in caption",val,,,,,,na,Sec. 5.4 para 2,keep
+C4,Pseudo-label noise grows at low label ratios,background,states,measured,citation,"Smith et al. 2024, Sec. 4 (retrieved passage)",prior work on the same dataset,na,,,,,,verified,Sec. 1 para 2,keep
